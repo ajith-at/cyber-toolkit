@@ -303,3 +303,28 @@ test('Newer mail protections: MTA-STS, TLS-RPT, BIMI, DKIM and the bonus grade',
   assert.equal(withBonus({ g: 'F', status: 'high' }, yes, yes).g, 'F');
   assert.equal(withBonus({ g: 'A', status: 'low' }, { failed: true }, yes).g, 'A');
 });
+
+test('Mail blocklists: DNSBL answer classification and overall status', async () => {
+  const { classifyDnsbl, assessDnsbl, dnsblName, DNSBLS } = await import('../modules/blocklists.js');
+  assert.equal(dnsblName('192.0.2.1', 'bl.spamcop.net'), '1.2.0.192.bl.spamcop.net');
+  assert.ok(DNSBLS.length <= 5, 'capped at 5 lists');
+  assert.ok(!DNSBLS.some((l) => /spamhaus|sorbs/.test(l.zone)), 'no lists that refuse public resolvers or have shut down');
+  const A = (...ips) => ({ rcode: 'NOERROR', answers: ips.map((data) => ({ data })) });
+  assert.equal(classifyDnsbl({ rcode: 'NXDOMAIN', answers: [] }).state, 'clean');
+  assert.equal(classifyDnsbl(A()).state, 'clean');
+  assert.equal(classifyDnsbl(A('127.0.0.2')).state, 'listed');
+  assert.deepEqual(classifyDnsbl(A('127.0.0.11', '127.0.0.2', '127.0.0.2')).codes, ['127.0.0.11', '127.0.0.2']);
+  for (const c of ['127.255.255.254', '127.255.255.252', '127.255.255.255']) assert.equal(classifyDnsbl(A(c)).state, 'refused', c);
+  assert.equal(classifyDnsbl(A('127.0.0.2', '127.255.255.254')).state, 'refused');
+  assert.equal(classifyDnsbl(A('198.51.100.7')).state, 'error');
+  assert.equal(classifyDnsbl({ rcode: 'SERVFAIL', answers: [] }).state, 'error');
+  assert.equal(classifyDnsbl(null).state, 'error');
+
+  const r = (...states) => states.map((state) => ({ state }));
+  assert.deepEqual(pick(assessDnsbl(r('listed', 'listed', 'clean'))), ['caution', 'Listed on 2 lists']);
+  assert.deepEqual(pick(assessDnsbl(r('listed', 'clean', 'refused'))), ['caution', 'Listed on 1 list']);
+  assert.deepEqual(pick(assessDnsbl(r('clean', 'clean'))), ['low', 'Not listed']);
+  assert.deepEqual(pick(assessDnsbl(r('clean', 'refused', 'error'))), ['low', 'Not listed (2 not checked)']);
+  assert.deepEqual(pick(assessDnsbl(r('refused', 'error'))), ['unknown', 'Not checked']);
+  function pick(a) { return [a.status, a.text]; }
+});
