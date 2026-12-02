@@ -62,11 +62,11 @@ export const FEATURES = [
 ];
 
 // Newest first. `pr` is a pull request number, or an array of numbers.
-// Build 16 is this changelog itself (no PR number until the change is opened).
 export const CHANGELOG = [
   {
     build: 16,
     date: '2026-12-02',
+    pr: 62,
     summary: 'Added this feature list and changelog, with a build number for each shipped update, linked under Source on GitHub.',
   },
   {
