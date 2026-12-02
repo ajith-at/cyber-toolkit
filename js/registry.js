@@ -18,6 +18,7 @@
 
 import ipLookup from '../modules/ip-lookup.js';
 import openPorts from '../modules/open-ports.js';
+import blocklists from '../modules/blocklists.js';
 import cveLookup from '../modules/cve-lookup.js';
 import domainLookup from '../modules/domain-lookup.js';
 import dnsEmail from '../modules/dns-email.js';
@@ -31,6 +32,7 @@ import iocExtract from '../modules/ioc-extract.js';
 export const MODULES = [
   ipLookup,
   openPorts,
+  blocklists,
   cveLookup,
   domainLookup,
   dnsEmail,

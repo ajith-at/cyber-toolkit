@@ -10,6 +10,7 @@ const ENDPOINTS = [
   ['RDAP domain google.com', 'https://rdap.org/domain/google.com', { accept: 'application/rdap+json' }],
   ['DoH Google A', 'https://dns.google/resolve?name=example.com&type=A', {}],
   ['DoH Google PTR 8.8.8.8', 'https://dns.google/resolve?name=8.8.8.8.in-addr.arpa&type=PTR', {}],
+  ['DoH Google DNSBL test entry (SpamCop)', 'https://dns.google/resolve?name=2.0.0.127.bl.spamcop.net&type=A', {}],
   ['DoH Cloudflare TXT', 'https://cloudflare-dns.com/dns-query?name=google.com&type=TXT&ct=application/dns-json', { accept: 'application/dns-json' }],
   ['Cert Spotter example.com', 'https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer', {}],
   ['crt.sh JSON example.com', 'https://crt.sh/?q=example.com&output=json&exclude=expired&deduplicate=Y', {}],
