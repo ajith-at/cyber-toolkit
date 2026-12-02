@@ -14,7 +14,7 @@ Thanks for helping. Bug reports, ideas and pull requests are welcome.
 
 1. Open an issue first for anything bigger than a small fix, so we can agree on the approach.
 2. Fork, then create a branch from `main`.
-3. Make your change. New tools go in `modules/` plus one line in `js/registry.js` (see "Adding a module" in the README).
+3. Make your change. New tools go in `modules/` plus one line in `js/registry.js` (see "Adding a module" in the README). For a user-facing change, bump `BUILD` in `js/changelog-data.js`, prepend a changelog entry, and update the feature list if the tools changed.
 4. Run the tests locally:
    ```bash
    python3 -m http.server 8811 &

@@ -265,6 +265,30 @@ label.card-title { display: block; }
 .bc-out:empty { display: none; }
 .btn:disabled { opacity: .6; cursor: progress; }
 
+
+/* feature list & changelog (#changelog) */
+.rail-links a.active { opacity: 1; background: rgba(255,255,255,.2); }
+.changelog { display: grid; gap: 1rem; }
+.changelog-back { margin: 0; }
+.changelog-back a { font-weight: 600; font-size: .8125rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.changelog-back a:hover { text-decoration: underline; }
+.changelog-lead { margin: -.25rem 0 1rem; }
+.feature-group { margin: 0; }
+.feature-group + .feature-group { margin-top: 1.25rem; }
+.feature-group h3 { font-size: .9375rem; margin-bottom: .5rem; }
+.feature-group ul { margin: 0; padding: 0 0 0 1.15rem; display: grid; gap: .375rem; }
+.feature-group li { text-wrap: pretty; }
+.change-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.change { display: grid; grid-template-columns: 8.5rem 1fr; gap: .35rem 1.25rem; align-items: start; padding: 1rem 0; border-top: 1px solid var(--line); }
+.change:first-child { border-top: 0; padding-top: 0; }
+.change:last-child { padding-bottom: 0; }
+.change-meta { display: grid; gap: .25rem; }
+.change-build { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 1.5rem; padding: 0 .5rem; border-radius: 999px; background: var(--indigo-soft); color: var(--indigo); font-weight: 800; font-size: .75rem; }
+.change-body p + p { margin-top: .35rem; }
+.change-links { font-weight: 600; font-size: .8125rem; }
+.change-links a { text-decoration: none; }
+.change-links a:hover { text-decoration: underline; }
+
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
   body { background: var(--shell); padding: 0; }
@@ -290,7 +314,9 @@ label.card-title { display: block; }
   .summary-tools .chip { min-height: 44px; }
   .kv th { width: auto; white-space: normal; min-width: 7rem; }
   .fact-grid { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; }
-  .ext, .raw summary, .foot-links a { min-height: 44px; }
+  .ext, .raw summary, .foot-links a, .changelog-back a { min-height: 44px; }
+  .change { grid-template-columns: 1fr; gap: .35rem; }
+
   .btn-sm, .op-row .chip, .enc-hint .chip { min-height: 44px; }
   .op-group { grid-template-columns: 1fr; gap: .375rem; }
   .hash-table thead { display: none; }

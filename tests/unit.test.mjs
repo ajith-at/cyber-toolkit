@@ -328,3 +328,40 @@ test('Mail blocklists: DNSBL answer classification and overall status', async ()
   assert.deepEqual(pick(assessDnsbl(r('refused', 'error'))), ['unknown', 'Not checked']);
   function pick(a) { return [a.status, a.text]; }
 });
+
+test('Feature list and changelog data stay in order and cover every tool', async () => {
+  const { BUILD, FEATURES, CHANGELOG, changelogLabel, formatDate } = await import('../js/changelog-data.js');
+  const { MODULES } = await import('../js/registry.js');
+
+  assert.equal(changelogLabel(16), 'Changelog · Build #16');
+  assert.equal(changelogLabel(), `Changelog · Build #${BUILD}`);
+  assert.equal(formatDate('2026-12-02'), '2 Dec 2026');
+  assert.equal(formatDate('2026-10-21'), '21 Oct 2026');
+
+  assert.ok(BUILD >= 1);
+  assert.equal(CHANGELOG[0].build, BUILD, 'newest entry must match BUILD');
+  assert.deepEqual(CHANGELOG.map((e) => e.build), [...Array(BUILD)].map((_, i) => BUILD - i), 'builds 1..BUILD, newest first, no gaps');
+
+  let prevDate = '9999-12-31';
+  for (const entry of CHANGELOG) {
+    assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/, `build ${entry.build} date`);
+    assert.ok(entry.date <= prevDate, `build ${entry.build} is dated after a newer build`);
+    assert.equal(typeof entry.summary, 'string');
+    assert.ok(entry.summary.length > 20, `build ${entry.build} summary too short`);
+    if (entry.pr != null) {
+      const prs = [].concat(entry.pr);
+      assert.ok(prs.length, `build ${entry.build} has empty pr`);
+      for (const n of prs) assert.ok(Number.isInteger(n) && n > 0, `build ${entry.build} pr ${n}`);
+    }
+    prevDate = entry.date;
+  }
+
+  const listed = new Set(FEATURES.flatMap((g) => g.modules));
+  const registered = new Set(MODULES.map((m) => m.id));
+  assert.deepEqual([...listed].sort(), [...registered].sort(), 'feature list module ids must match the registry');
+  for (const g of FEATURES) {
+    assert.ok(g.title);
+    assert.ok(g.items.length >= 1);
+    assert.equal(g.items.length >= g.modules.length, true, `${g.title}: at least one bullet per module`);
+  }
+});
