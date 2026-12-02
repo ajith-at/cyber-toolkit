@@ -48,9 +48,9 @@ const shotDir = '/workspace/sim/cyber-toolkit-screens';
   }
 
   async function checkView(page) {
-    await page.waitForSelector('#changelog-view');
+    await page.waitForSelector('#changelog');
     return page.evaluate(() => {
-      const root = document.querySelector('#changelog-view');
+      const root = document.querySelector('#changelog');
       const groups = [...root.querySelectorAll('.feature-group h3')].map((h) => h.textContent.trim());
       const items = [...root.querySelectorAll('.feature-group li')].map((li) => li.textContent.trim());
       const builds = [...root.querySelectorAll('.change')].map((li) => ({
@@ -124,7 +124,7 @@ const shotDir = '/workspace/sim/cyber-toolkit-screens';
   }
 
   await d.page.click('.changelog-back a');
-  await d.page.waitForFunction(() => !document.querySelector('#changelog-view'));
+  await d.page.waitForFunction(() => !document.querySelector('#changelog'));
   if (await d.page.isVisible('.hero')) console.log('ok: back to tools restores the home view');
   else fail('desktop: back link did not return to the home view');
 
@@ -137,7 +137,7 @@ const shotDir = '/workspace/sim/cyber-toolkit-screens';
   await k.page.evaluate(() => { localStorage.clear(); localStorage.setItem('ctk-theme', 'dark'); });
   await k.page.reload();
   await k.page.goto(`${BASE}#changelog`);
-  await k.page.waitForSelector('#changelog-view');
+  await k.page.waitForSelector('#changelog');
   if (await k.page.getAttribute('html', 'data-theme') !== 'dark') fail('desktop dark: theme not applied');
   const dark = await checkView(k.page);
   if (dark.builds[0].badge !== `Build #${BUILD}`) fail('desktop dark: missing current build');
@@ -190,6 +190,68 @@ const shotDir = '/workspace/sim/cyber-toolkit-screens';
   if (m.errs.length) fail(`mobile console errors:\n  ${m.errs.join('\n  ')}`);
   await m.ctx.close();
   console.log('ok: mobile changelog view');
+
+  // ---- laptop / short desktop: the sidebar changelog link must stay on screen ----
+  {
+    const l = await newPage({ viewport: { width: 1366, height: 768 }, colorScheme: 'light' });
+    await l.page.goto(BASE);
+    await l.page.evaluate(() => localStorage.clear());
+    await l.page.reload();
+    const rail = await l.page.evaluate(() => {
+      const a = document.querySelector('.rail-links a[data-changelog-link]');
+      const r = a.getBoundingClientRect();
+      const shell = document.querySelector('.shell').getBoundingClientRect();
+      const mid = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      const top = document.elementFromPoint(mid.x, mid.y);
+      return {
+        inView: r.top >= 0 && r.bottom <= window.innerHeight && r.height > 0,
+        clipped: r.bottom - 1 > shell.bottom || r.top + 1 < shell.top,
+        top: Math.round(r.top),
+        bottom: Math.round(r.bottom),
+        shellBottom: Math.round(shell.bottom),
+        coveredBy: top && (a.contains(top) || top === a) ? 'self' : (top && top.tagName),
+      };
+    });
+    if (!rail.inView || rail.clipped || rail.coveredBy !== 'self') {
+      fail(`laptop 768px: sidebar changelog link not clickable ${JSON.stringify(rail)}`);
+    } else console.log('ok: laptop 768px sidebar changelog link is visible', JSON.stringify(rail));
+    await l.page.click('.rail-links a[data-changelog-link]');
+    await l.page.waitForSelector('#changelog');
+    if (!(await l.page.$('#features-title'))) fail('laptop 768px: changelog view did not open from the sidebar');
+    if (l.errs.length) fail(`laptop 768px console errors:\n  ${l.errs.join('\n  ')}`);
+    await l.ctx.close();
+  }
+
+  // ---- footer click must scroll the changelog into view (desktop + mobile) ----
+  async function clickFooterAndCheck(label, opts) {
+    const c = await newPage(opts);
+    await c.page.goto(BASE);
+    await c.page.evaluate(() => localStorage.clear());
+    await c.page.reload();
+    await c.page.locator('.foot-links a[data-changelog-link]').scrollIntoViewIfNeeded();
+    await c.page.click('.foot-links a[data-changelog-link]');
+    await c.page.waitForSelector('#changelog');
+    try {
+      await c.page.waitForFunction(() => {
+        const el = document.querySelector('#features-title') || document.querySelector('#changelog');
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.top < window.innerHeight && r.bottom > 0 && r.top >= -20;
+      }, null, { timeout: 3000 });
+    } catch {
+      const pos = await c.page.evaluate(() => {
+        const el = document.querySelector('#features-title') || document.querySelector('#changelog');
+        const r = el?.getBoundingClientRect();
+        return { top: r && r.top, bottom: r && r.bottom, winY: window.scrollY, mainY: document.querySelector('.main')?.scrollTop, vh: window.innerHeight };
+      });
+      fail(`${label}: changelog did not scroll into view after footer click ${JSON.stringify(pos)}`);
+    }
+    if (c.errs.length) fail(`${label} footer-click console errors:\n  ${c.errs.join('\n  ')}`);
+    else console.log(`ok: ${label} footer click scrolls the changelog into view`);
+    await c.ctx.close();
+  }
+  await clickFooterAndCheck('desktop', { viewport: { width: 1366, height: 768 }, colorScheme: 'light' });
+  await clickFooterAndCheck('mobile', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'light' });
 
   await browser.close();
   console.log(fails ? `\n${fails} FAILURE(S)` : '\nALL PASSED');

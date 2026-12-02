@@ -365,3 +365,12 @@ test('Feature list and changelog data stay in order and cover every tool', async
     assert.equal(g.items.length >= g.modules.length, true, `${g.title}: at least one bullet per module`);
   }
 });
+
+test('index.html asset URLs are cache-busted with the current build number', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { BUILD } = await import('../js/changelog-data.js');
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const versions = [...html.matchAll(/(?:src|href)="(?:css|js)\/[^"]+\?v=(\d+)"/g)].map((m) => Number(m[1]));
+  assert.ok(versions.length >= 5, `expected versioned css/js URLs, got ${versions.length}`);
+  for (const v of versions) assert.equal(v, BUILD, `asset ?v=${v} should match BUILD ${BUILD}`);
+});
