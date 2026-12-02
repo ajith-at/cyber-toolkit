@@ -73,6 +73,28 @@ const BAD = ['hello world', '256.1.1.1', 'abc123', 'javascript:alert(1)', '<img 
     }
   }
 
+  // Changelog link sits directly under Source on GitHub in the sidebar and footer.
+  {
+    const ch = await d.page.evaluate(() => {
+      const after = (sel) => {
+        const items = [...document.querySelectorAll(sel)];
+        const i = items.findIndex((a) => a.textContent.replace(/\s+/g, ' ').trim() === 'Source on GitHub');
+        const next = i >= 0 ? items[i + 1] : null;
+        return next && { href: next.getAttribute('href'), text: next.textContent.replace(/\s+/g, ' ').trim(), target: next.getAttribute('target') };
+      };
+      return { rail: after('.rail-links a'), foot: after('.foot-links a') };
+    });
+    for (const [place, a] of [['sidebar', ch.rail], ['footer', ch.foot]]) {
+      if (!a) fail(`desktop: changelog link missing under Source on GitHub in the ${place}`);
+      else {
+        if (a.href !== '#changelog') fail(`${place} changelog href ${a.href}`);
+        if (a.target) fail(`${place} changelog link should stay in the same tab`);
+        if (!/^Changelog \u00b7 Build #\d+$/.test(a.text)) fail(`${place} changelog label "${a.text}"`);
+      }
+    }
+    console.log('ok: changelog links under Source on GitHub', JSON.stringify(ch));
+  }
+
   for (const s of SAMPLES) {
     const r = await check(d.page, s.q);
     const ids = r.mods.map((m) => m.id);

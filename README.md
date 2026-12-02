@@ -64,7 +64,9 @@ Any static file server works. ES modules don't load from `file://`, so opening `
 index.html          app shell (sidebar, toolbar, smart input)
 css/tokens.css      colour tokens for light and dark mode
 css/app.css         layout and components
-js/app.js           routing (#q=...&tool=...), rendering, theme switch
+js/app.js           routing (#q=...&tool=... or #changelog), rendering, theme switch
+js/changelog-data.js current build number, feature list and changelog entries
+js/changelog.js     fills the Changelog · Build #N links and renders the #changelog view
 js/frame-buster.js  breaks out of a parent frame (meta CSP cannot set frame-ancestors)
 js/detect.js        smart input detection and normalisation
 js/registry.js      the list of tool modules
@@ -79,7 +81,18 @@ tests/              Offline unit tests, Playwright smoke tests and CORS probe
 deploy-u51.sh       maintainer script that publishes to u51.org/toolkit/
 ```
 
+## Updating the changelog
+
+User-facing changes should bump the build number. In `js/changelog-data.js`:
+
+1. Increase `BUILD` by one.
+2. Prepend a new entry to `CHANGELOG` (newest first) with that build number, the Melbourne date, a short summary, and the pull request number when you have it.
+3. Update `FEATURES` if the tools themselves changed.
+
+The "Changelog · Build #N" link under Source on GitHub (sidebar and footer) reads the current number from that file. `deploy-u51.sh` already copies the `js/` folder, so it does not need a change for this.
+
 ## Adding a module
+
 
 A tool is one file plus one line in the registry.
 
@@ -143,7 +156,7 @@ Run the offline unit tests from the repo root with Node.js 22.7 or newer; no ins
 node --test "tests/*.test.mjs"
 ```
 
-These cover input detection/refanging, SPF/DMARC policies, MTA-STS/TLS-RPT/BIMI/DKIM parsing and the bonus grade, DNSBL answer classification, reverse DNS, Markdown export and the frame-buster. The suite fails if any test calls `fetch`.
+These cover input detection/refanging, SPF/DMARC policies, MTA-STS/TLS-RPT/BIMI/DKIM parsing and the bonus grade, DNSBL answer classification, reverse DNS, Markdown export, the frame-buster, and the changelog build numbers and feature list. The suite fails if any test calls `fetch`.
 
 For the browser and live-service checks:
 
@@ -162,6 +175,7 @@ node tests/ioc-extract.js         # Extract indicators: normal, defanged and tri
 node tests/export.js              # Copy as Markdown / Download JSON: unit checks, clipboard text, downloaded file, light, dark, mobile
 node tests/cors-probe.js          # fetches every data source from a browser page
 node tests/reputation-links.js    # reputation link formats (offline)
+node tests/changelog.js           # Changelog · Build #N link under Source on GitHub, feature list and changelog view, light, dark, mobile
 ```
 
 The browser tests use the installed Chrome (`PW_CHANNEL=chrome` by default; set `PW_CHANNEL=chromium` to use Playwright's own build). The smoke test covers sample IPs, domains, a URL, an email, a hash, defanged input, a private IP, bad input, the tool filter, dark mode and a mobile viewport. It fails on any console error.

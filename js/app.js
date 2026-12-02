@@ -3,17 +3,19 @@ import { detect, TYPE_LABEL } from './detect.js';
 import { icon } from './icons.js';
 import { el, pill, callout, mono, worst, loading, iconEl, errorCallout, copyButton, announce } from './ui.js';
 import { toMarkdown, toJson, fileName } from './export.js';
+import { applyChangelogLinks, changelogView, BUILD } from './changelog.js';
 
 const SAMPLES = ['8.8.8.8', '1.1.1.1', 'example.com', 'google.com', 'security@google.com',
   'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'CVE-2021-44228'];
 
 const $ = (s) => document.querySelector(s);
-const state = { raw: '', q: null, tool: 'all' };
+const state = { raw: '', q: null, tool: 'all', page: null };
 const sectionCache = new Map(); // `${query}|${moduleId}` -> { section, status }
 const panelCache = new Map(); // standalone tool id -> section (keeps typed input while switching tools)
 
 // ---------- static icons ----------
 document.querySelectorAll('[data-icon]').forEach((n) => { n.innerHTML = icon(n.dataset.icon, n.classList.contains('search-go') ? 20 : 18); });
+applyChangelogLinks();
 
 // ---------- theme ----------
 function applyTheme(t, persist) {
@@ -45,18 +47,29 @@ function buildNav() {
 }
 
 function markActive() {
+  const onChangelog = state.page === 'changelog';
+  document.querySelectorAll('[data-changelog-link]').forEach((a) => {
+    a.classList.toggle('active', onChangelog);
+    if (onChangelog) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
   document.querySelectorAll('[data-tool]').forEach((n) => {
-    const on = n.dataset.tool === state.tool;
+    const on = !onChangelog && n.dataset.tool === state.tool;
     n.classList.toggle('active', on);
     if (n.classList.contains('chip')) n.setAttribute('aria-selected', String(on));
     else if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
   });
+  if (onChangelog) {
+    $('#view-title').textContent = 'Feature list & changelog';
+    $('#view-caption').textContent = `Build #${BUILD}`;
+    return;
+  }
   const v = views.find((x) => x.id === state.tool) || views[0];
   $('#view-title').textContent = v.name;
   $('#view-caption').textContent = v.id === 'all' ? '' : v.summary;
 }
 
-// ---------- routing via the URL hash: #q=<value>&tool=<id> ----------
+// ---------- routing via the URL hash: #q=<value>&tool=<id>, or #changelog ----------
 function go(raw, tool) {
   const p = new URLSearchParams();
   if (raw) p.set('q', raw);
@@ -67,7 +80,19 @@ function go(raw, tool) {
 }
 
 function route() {
-  const p = new URLSearchParams(location.hash.slice(1));
+  const hash = location.hash.slice(1);
+  if (hash === 'changelog') {
+    state.page = 'changelog';
+    state.raw = '';
+    state.tool = 'all';
+    state.q = null;
+    $('#q').value = '';
+    markActive();
+    render();
+    return;
+  }
+  state.page = null;
+  const p = new URLSearchParams(hash);
   state.raw = p.get('q') || '';
   state.tool = views.some((v) => v.id === p.get('tool')) ? p.get('tool') : 'all';
   $('#q').value = state.raw;
@@ -80,6 +105,11 @@ function render() {
   const out = $('#results');
   out.replaceChildren();
   out.dataset.q = state.raw;
+  if (state.page === 'changelog') {
+    $('.hero').hidden = true;
+    out.append(changelogView());
+    return;
+  }
   const standalone = MODULES.find((m) => m.id === state.tool && m.panel);
   $('.hero').hidden = !!standalone;
   if (standalone) { out.append(panelSection(standalone)); return; }
