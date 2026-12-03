@@ -340,3 +340,28 @@ label.card-title { display: block; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* package vulnerabilities */
+.pv-out:empty { display: none; }
+.pv-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.pv-select { min-height: 44px; border: 0; border-radius: 999px; background: var(--soft); color: var(--ink); font: inherit; font-weight: 600; font-size: .875rem; padding: 0 1rem; box-shadow: inset 0 0 0 1px var(--line); }
+.pv-select:focus { outline: none; box-shadow: inset 0 0 0 2px var(--indigo); }
+.pv-file { cursor: pointer; }
+.pv-file:focus-within { outline: 2px solid var(--indigo); outline-offset: 2px; }
+.pv-summary { display: grid; gap: .625rem; }
+.pv-summary .card-title { margin-bottom: 0; overflow-wrap: anywhere; }
+.pv-table { min-width: 0; }
+.pv-table td:nth-child(2), .pv-table td:nth-child(3) { white-space: nowrap; }
+.pv-adv { display: grid; gap: .25rem; min-width: 0; }
+.pv-adv .caption { overflow-wrap: anywhere; }
+.pv-details { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8125rem; margin: .5rem 0 0; }
+.table-card[data-pkg] .card-title { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .pv-row .pw-field { flex-basis: 100%; order: 2; }
+  .pv-row .btn { order: 3; }
+  .pv-table thead { display: none; }
+  .pv-table tr { display: grid; grid-template-columns: auto 1fr; gap: .375rem .75rem; padding: .625rem 0; border-bottom: 1px solid var(--line); }
+  .pv-table tr:last-child { border-bottom: 0; }
+  .pv-table td { border: 0; padding: 0; }
+  .pv-table td:first-child { grid-column: 1 / -1; }
+}

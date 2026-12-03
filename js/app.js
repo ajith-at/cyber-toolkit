@@ -110,7 +110,8 @@ function render() {
     out.append(changelogView());
     return;
   }
-  const standalone = MODULES.find((m) => m.id === state.tool && m.panel);
+  // A standalone tool shows its panel, unless the input is something it also looks up (e.g. a GHSA ID).
+  const standalone = MODULES.find((m) => m.id === state.tool && m.panel && !(state.raw && modulesFor(detect(state.raw)).includes(m)));
   $('.hero').hidden = !!standalone;
   if (standalone) { out.append(panelSection(standalone)); return; }
   if (!state.raw) { out.append(home()); return; }
@@ -130,7 +131,7 @@ function render() {
 
   if (state.tool !== 'all' && !shown.length) {
     const m = MODULES.find((x) => x.id === state.tool);
-    out.append(callout('unknown', `${m.name} does not apply to a ${TYPE_LABEL[q.type].toLowerCase()}`, `It works with: ${m.accepts.map((a) => ({ ip: 'IP addresses', domain: 'domains (also from links and emails)', url: 'links', hash: 'file hashes', cve: 'CVE IDs' })[a]).join(', ')}.`,
+    out.append(callout('unknown', `${m.name} does not apply to a ${TYPE_LABEL[q.type].toLowerCase()}`, `It works with: ${m.accepts.map((a) => ({ ip: 'IP addresses', domain: 'domains (also from links and emails)', url: 'links', hash: 'file hashes', cve: 'CVE IDs', ghsa: 'GHSA advisory IDs' })[a]).join(', ')}.`,
       el('div', { class: 'link-row' }, el('button', { type: 'button', class: 'btn btn-secondary', onclick: () => go(state.raw, 'all') }, 'Show all results'))));
   }
 
@@ -170,7 +171,7 @@ function summaryCard(q, mods, shown = mods) {
   const node = el('section', { class: 'card summary', 'aria-label': 'Input summary' },
     el('div', { class: 'summary-main' },
       el('div', { class: 'summary-id' },
-        el('span', { class: 'type-badge' }, iconEl({ ip: 'server', domain: 'globe', url: 'link', email: 'at-sign', hash: 'fingerprint', cve: 'triangle-alert' }[q.type], 18), TYPE_LABEL[q.type]),
+        el('span', { class: 'type-badge' }, iconEl({ ip: 'server', domain: 'globe', url: 'link', email: 'at-sign', hash: 'fingerprint', cve: 'triangle-alert', ghsa: 'package-search' }[q.type], 18), TYPE_LABEL[q.type]),
         el('p', { class: 'summary-value mono' }, q.display),
         q.hashType ? el('p', { class: 'caption' }, `${q.hashType} hash`) : null,
         q.type === 'url' || q.type === 'email' ? el('p', { class: 'caption' }, 'Checking host ', mono(q.ip || q.domain)) : null,

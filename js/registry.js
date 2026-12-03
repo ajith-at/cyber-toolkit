@@ -4,7 +4,7 @@
 //   id       unique slug, used in the URL (#q=...&tool=<id>)
 //   name     sidebar label
 //   icon     a key from js/icons.js (Lucide outline icon)
-//   accepts  which targets it understands: 'ip' | 'domain' | 'url' | 'hash' | 'cve'
+//   accepts  which targets it understands: 'ip' | 'domain' | 'url' | 'hash' | 'cve' | 'ghsa'
 //            (a URL also yields its host's ip/domain; an email yields its domain)
 //   summary  one line for the home screen
 //   source   data source caption shown on the result section
@@ -28,12 +28,14 @@ import breachCheck from '../modules/breach-check.js';
 import encoding from '../modules/encoding.js';
 import emailHeaders from '../modules/email-headers.js';
 import iocExtract from '../modules/ioc-extract.js';
+import packageVulns from '../modules/package-vulns.js';
 
 export const MODULES = [
   ipLookup,
   openPorts,
   blocklists,
   cveLookup,
+  packageVulns,
   domainLookup,
   dnsEmail,
   certificates,
@@ -52,6 +54,7 @@ export function targetsOf(q) {
   if (q.type === 'url') t.add('url');
   if (q.type === 'hash') t.add('hash');
   if (q.type === 'cve') t.add('cve');
+  if (q.type === 'ghsa') t.add('ghsa');
   return t;
 }
 

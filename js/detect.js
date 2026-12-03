@@ -73,6 +73,9 @@ export function detect(raw) {
   const cve = /^cve[-\u2010-\u2015](\d{4})[-\u2010-\u2015](\d{4,})$/i.exec(s);
   if (cve) { const v = `CVE-${cve[1]}-${cve[2]}`; return { type: 'cve', value: v, display: v, refanged }; }
 
+  // GitHub security advisory ID, e.g. GHSA-29mw-wpgm-hmr9
+  if (/^ghsa(-[23456789cfghjmpqrvwx]{4}){3}$/i.test(s)) { const v = `GHSA${s.slice(4).toLowerCase()}`; return { type: 'ghsa', value: v, display: v, refanged }; }
+
   // Hash
   if (HEX.test(s) && HASHES[s.length]) {
     const v = s.toLowerCase();
@@ -122,4 +125,4 @@ export function detect(raw) {
   return { type: 'invalid', reason: 'Not recognised. Try an IP (8.8.8.8), a domain (example.com), a URL, an email address, an MD5/SHA-1/SHA-256 hash or a CVE ID (CVE-2021-44228).' };
 }
 
-export const TYPE_LABEL = { ip: 'IP address', domain: 'Domain', url: 'URL', email: 'Email', hash: 'File hash', cve: 'CVE' };
+export const TYPE_LABEL = { ip: 'IP address', domain: 'Domain', url: 'URL', email: 'Email', hash: 'File hash', cve: 'CVE', ghsa: 'Advisory' };

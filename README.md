@@ -20,9 +20,10 @@ Standalone tools work on pasted text, files or a password instead of the smart i
 - **Email headers**: paste raw headers to see the delivery path (hops in order, with the delay between them), SPF, DKIM and DMARC results, From / Reply-To / Return-Path / Sender mismatches, misleading display names, and the originating IP. Each IP and domain links into IP lookup, Domain lookup, DNS & email security and Reputation.
 - **Extract indicators**: paste an alert email, threat report or chat message to pull out every IPv4/IPv6 address, domain, URL, email address and MD5 / SHA-1 / SHA-256 hash, including defanged ones (`hxxp`, `[.]`, `(.)`, `[@]`). Duplicates are removed and results are grouped by type with a count. Copy the list plain (as written), defanged for safe sharing, or refanged, and "Check" any indicator in the smart input. File names (`report.pdf`) and version numbers (`v2.4.1.9`) are ignored.
 - **Hash & encode**: MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of text or a file; Base64, Base64URL, URL, hex and HTML entity encoding and decoding; defang and refang. A hash can be sent straight to Reputation.
+- **Package vulnerabilities**: check an open-source package version (npm, PyPI, Go, Maven, NuGet, crates.io, RubyGems, Packagist, Pub, Hex) or a pasted or chosen `package.json`, `package-lock.json`, `requirements.txt` or `go.mod` against [OSV.dev](https://osv.dev) (no key). Each affected package lists its advisories with severity, the version that fixes each one and the version to upgrade to; CVE aliases open CVE lookup in the app. Manifests are parsed in the browser and only package names and versions are sent. Paste a GHSA ID (e.g. `GHSA-29mw-wpgm-hmr9`) into the smart input for the full advisory.
 - **Password breach check**: whether a password appears in Have I Been Pwned's Pwned Passwords data. Only the first 5 characters of its SHA-1 hash are sent (k-anonymity), with response padding; the password never leaves the browser and is never stored or put in the URL.
 
-The smart input understands IPv4/IPv6, domains (including Unicode), URLs, emails and MD5/SHA-1/SHA-256 hashes. It also restores "defanged" indicators such as `hxxps://example[.]com`.
+The smart input understands IPv4/IPv6, domains (including Unicode), URLs, emails, MD5/SHA-1/SHA-256 hashes, CVE IDs and GHSA advisory IDs. It also restores "defanged" indicators such as `hxxps://example[.]com`.
 
 It is a static site: plain HTML, CSS and JavaScript ES modules. There is no build step, no framework, no backend, no tracking and no API keys.
 
@@ -40,9 +41,10 @@ It is a static site: plain HTML, CSS and JavaScript ES modules. There is no buil
   | [Shodan InternetDB](https://internetdb.shodan.io) (`internetdb.shodan.io`), free for non-commercial use | Open ports, detected software, tags and known CVEs for public IPv4 addresses | The IPv4 address (never private, reserved or IPv6 addresses) |
   | [FIRST EPSS](https://www.first.org/epss/) (`api.first.org`), free | Exploit likelihood scores for the CVEs InternetDB lists, and for CVE lookup | CVE IDs only, never the IP address |
   | [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu) (`vulnerability.circl.lu`), free | CVE lookup: the CVE record, CVSS, CWE, affected products, references and CISA KEV status | The CVE ID only |
+  | [OSV.dev](https://osv.dev) (`api.osv.dev`), free | Package vulnerabilities: advisories for package versions, and GHSA advisory records | Package names and versions, or an advisory ID; never file contents |
   | [Google Fonts](https://fonts.google.com) | The Plus Jakarta Sans font | A normal font request (no indicator) |
 
-- Text, headers and files in the standalone tools (Email headers, Extract indicators, Hash & encode) are processed in the browser and never leave it.
+- Text, headers and files in the standalone tools (Email headers, Extract indicators, Hash & encode, and manifests in Package vulnerabilities) are processed in the browser and never leave it; Package vulnerabilities sends only the package names and versions it finds.
 - File hashes and full URLs are **not** sent anywhere unless you click a reputation link.
 - Reputation links open the third-party site in a new tab, which sends the indicator to that site. Don't paste confidential URLs or internal hostnames if that matters to you.
 - Requests are made with `referrerPolicy: no-referrer` and without credentials. A Content Security Policy limits scripts to the site itself. The page also refuses to stay inside another site's frame. `frame-ancestors` has no effect in a meta-tag policy, and `connect-src` stays `https:` because RDAP redirects to many registry hosts. A host in front of u51.org, such as Cloudflare, can send `X-Frame-Options: DENY` or a header policy with `frame-ancestors 'none'`.
@@ -156,7 +158,7 @@ Run the offline unit tests from the repo root with Node.js 22.7 or newer; no ins
 node --test "tests/*.test.mjs"
 ```
 
-These cover input detection/refanging, SPF/DMARC policies, MTA-STS/TLS-RPT/BIMI/DKIM parsing and the bonus grade, DNSBL answer classification, reverse DNS, Markdown export, the frame-buster, and the changelog build numbers and feature list. The suite fails if any test calls `fetch`.
+These cover input detection/refanging, SPF/DMARC policies, MTA-STS/TLS-RPT/BIMI/DKIM parsing and the bonus grade, DNSBL answer classification, manifest parsing, version order and CVSS 3 scores for Package vulnerabilities, reverse DNS, Markdown export, the frame-buster, and the changelog build numbers and feature list. The suite fails if any test calls `fetch`.
 
 For the browser and live-service checks:
 
@@ -168,6 +170,7 @@ node tests/smoke.js --shots       # also writes screenshots/
 node tests/breach-check.js        # Password breach check: only a 5-character prefix is sent, nothing stored
 node tests/encoding.js            # Hash & encode: known-answer tests, UI and no-network check
 node tests/cve-lookup.js          # CVE lookup: mocked KEV / rejected / not found / errors, live check, light, dark and mobile
+node tests/package-vulns.js      # Package vulnerabilities: mocked single / manifest / file / GHSA / outage, live OSV check, light, dark, mobile
 node tests/blocklists.js          # Mail blocklists: mocked listed / clean / resolver blocked / unexpected answers, live 127.0.0.2 test entry, light, dark, mobile
 node tests/dns-email.js           # DNS & email security: mocked MTA-STS / TLS-RPT / BIMI / DKIM, outage, export, live google.com and example.com, light, dark, mobile
 node tests/email-headers.js       # Email headers: Gmail, Microsoft 365 and spoofed samples (tests/fixtures/)
