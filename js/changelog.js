@@ -13,7 +13,7 @@ export function applyChangelogLinks(root = document) {
 }
 
 export function changelogView() {
-  return el('div', { class: 'changelog', id: 'changelog-view' },
+  return el('div', { class: 'changelog', id: 'changelog' },
     el('p', { class: 'changelog-back' }, el('a', { href: '#' }, 'Back to tools')),
     el('section', { class: 'card', 'aria-labelledby': 'features-title' },
       el('h2', { id: 'features-title', class: 'card-title' }, 'Feature list'),
