@@ -67,8 +67,8 @@ export const CHANGELOG = [
   {
     build: 17,
     date: '2026-12-04',
-    pr: 64,
-    summary: 'Added Package vulnerabilities, which checks a package version or a dependency manifest against OSV.dev, with no API key, and looks up GHSA advisory IDs from the search box.',
+    pr: [63, 64],
+    summary: 'Added Package vulnerabilities, which checks a package version or a dependency manifest against OSV.dev, with no API key, and looks up GHSA advisory IDs from the search box. Also fixed the changelog link being clipped on shorter laptop screens, and added cache-busting so a fresh deploy is picked up without a hard reload.',
   },
   {
     build: 16,
