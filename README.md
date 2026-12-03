@@ -88,6 +88,7 @@ User-facing changes should bump the build number. In `js/changelog-data.js`:
 1. Increase `BUILD` by one.
 2. Prepend a new entry to `CHANGELOG` (newest first) with that build number, the Melbourne date, a short summary, and the pull request number when you have it.
 3. Update `FEATURES` if the tools themselves changed.
+4. Update the `?v=` query string on the CSS and JS tags in `index.html` to the new build number, so browsers fetch the new files after a deploy instead of a cached copy.
 
 The "Changelog · Build #N" link under Source on GitHub (sidebar and footer) reads the current number from that file. `deploy-u51.sh` already copies the `js/` folder, so it does not need a change for this.
 

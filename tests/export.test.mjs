@@ -37,7 +37,7 @@ test('Markdown export wraps table values in inline code', () => {
 
 test('frame-buster is external and connect-src stays https:', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<script src="js\/frame-buster\.js"><\/script>/);
+  assert.match(html, /<script src="js\/frame-buster\.js(?:\?v=\d+)?"><\/script>/);
   assert.match(html, /connect-src https:/);
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/);
   const js = fs.readFileSync(new URL('../js/frame-buster.js', import.meta.url), 'utf8');

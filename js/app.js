@@ -100,6 +100,18 @@ function route() {
   render();
 }
 
+function scrollWorkspaceToTop() {
+  const go = () => {
+    const main = $('.main');
+    if (main) main.scrollTop = 0;
+    window.scrollTo(0, 0);
+    const se = document.scrollingElement;
+    if (se) se.scrollTop = 0;
+  };
+  go();
+  requestAnimationFrame(go);
+}
+
 // ---------- rendering ----------
 function render() {
   const out = $('#results');
@@ -108,6 +120,7 @@ function render() {
   if (state.page === 'changelog') {
     $('.hero').hidden = true;
     out.append(changelogView());
+    scrollWorkspaceToTop();
     return;
   }
   const standalone = MODULES.find((m) => m.id === state.tool && m.panel);
