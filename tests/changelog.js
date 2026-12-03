@@ -10,7 +10,7 @@ const SHOTS = process.argv.includes('--shots');
 const shotDir = '/workspace/sim/cyber-toolkit-screens';
 
 (async () => {
-  const { BUILD, changelogLabel } = await import('../js/changelog-data.js');
+  const { BUILD, CHANGELOG, changelogLabel } = await import('../js/changelog-data.js');
   const label = changelogLabel();
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome' });
   let fails = 0;
@@ -106,7 +106,8 @@ const shotDir = '/workspace/sim/cyber-toolkit-screens';
     fail(`desktop newest build ${JSON.stringify(view.builds[0])}`);
   }
   if (view.builds[view.builds.length - 1].build !== '1') fail('desktop: Build 1 should be last');
-  if (!view.builds[0].summary.toLowerCase().includes('changelog')) fail('desktop: current build summary should mention the changelog');
+  if (!view.builds[0].summary.includes(CHANGELOG[0].summary.slice(0, 40))) fail('desktop: newest build should show its summary');
+  if (!view.builds.some((b) => b.build === '16' && b.summary.toLowerCase().includes('changelog'))) fail('desktop: Build 16 should mention the changelog');
   const active = await d.page.getAttribute('.rail-links a[data-changelog-link]', 'aria-current');
   if (active !== 'page') fail(`desktop changelog link aria-current=${active}`);
   const stillOn = await d.page.$$eval('.nav-item.active, .chips .chip.active', (els) => els.map((e) => e.dataset.tool || e.className));

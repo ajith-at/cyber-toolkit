@@ -13,6 +13,7 @@ const ENDPOINTS = [
   ['DoH Google DNSBL test entry (SpamCop)', 'https://dns.google/resolve?name=2.0.0.127.bl.spamcop.net&type=A', {}],
   ['DoH Cloudflare TXT', 'https://cloudflare-dns.com/dns-query?name=google.com&type=TXT&ct=application/dns-json', { accept: 'application/dns-json' }],
   ['Cert Spotter example.com', 'https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer', {}],
+  ['OSV.dev advisory GHSA-29mw-wpgm-hmr9', 'https://api.osv.dev/v1/vulns/GHSA-29mw-wpgm-hmr9', {}],
   ['crt.sh JSON example.com', 'https://crt.sh/?q=example.com&output=json&exclude=expired&deduplicate=Y', {}],
 ];
 (async () => {

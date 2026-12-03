@@ -5,7 +5,7 @@
 // Test-only or docs-only merges are not builds (for example PRs #40 and #43).
 // Dates are Melbourne calendar dates of the merge (or the original v0.1 commit).
 
-export const BUILD = 16;
+export const BUILD = 17;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -41,10 +41,11 @@ export const FEATURES = [
   },
   {
     title: 'Reputation, vulnerabilities and email',
-    modules: ['reputation', 'cve-lookup', 'email-headers', 'breach-check'],
+    modules: ['reputation', 'cve-lookup', 'package-vulns', 'email-headers', 'breach-check'],
     items: [
       'Reputation: one-click links to VirusTotal, AbuseIPDB, Shodan, URLScan, Cisco Talos, AlienVault OTX and MalwareBazaar.',
       'CVE lookup: description, CVSS, weakness (CWE), affected products and references, with CISA known-exploited status and FIRST EPSS.',
+      'Package vulnerabilities: known advisories for a package version or a package.json, package-lock.json, requirements.txt or go.mod (OSV.dev), with severity and the version that fixes them. Paste a GHSA ID for the full advisory.',
       'Email headers: hop timeline with delays, SPF, DKIM and DMARC results, sender mismatches, and the IPs and domains involved.',
       'Password breach check: Have I Been Pwned (Pwned Passwords). Only a 5-character hash prefix is sent (k-anonymity).',
     ],
@@ -56,13 +57,19 @@ export const FEATURES = [
       'Hash & encode: hash text or a file (MD5 to SHA-512), plus Base64, URL, hex and HTML encoding, and defang or refang.',
       'Extract indicators: pull IPs, domains, URLs, emails and file hashes from pasted text, including defanged ones, and copy them plain, defanged or refanged.',
       'Copy results as Markdown or download them as JSON from the summary card.',
-      'Smart input recognises IPv4 and IPv6 addresses, domains, URLs, email addresses, MD5/SHA-1/SHA-256 hashes and CVE IDs, and restores defanged input such as hxxp and [.] .',
+      'Smart input recognises IPv4 and IPv6 addresses, domains, URLs, email addresses, MD5/SHA-1/SHA-256 hashes, CVE IDs and GHSA advisory IDs, and restores defanged input such as hxxp and [.] .',
     ],
   },
 ];
 
 // Newest first. `pr` is a pull request number, or an array of numbers.
 export const CHANGELOG = [
+  {
+    build: 17,
+    date: '2026-12-04',
+    pr: [63, 64],
+    summary: 'Added Package vulnerabilities, which checks a package version or a dependency manifest against OSV.dev, with no API key, and looks up GHSA advisory IDs from the search box. Also fixed the changelog link being clipped on shorter laptop screens, and added cache-busting so a fresh deploy is picked up without a hard reload.',
+  },
   {
     build: 16,
     date: '2026-12-02',
