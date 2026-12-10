@@ -4,7 +4,7 @@
 
 A small, modular, open-source toolkit for quick security lookups that runs entirely in your browser. Paste an IP address, domain, URL, email address or file hash. It works out what you pasted and runs every tool that applies:
 
-- **IP lookup**: owner, network range, country and abuse contact (RDAP), plus reverse DNS.
+- **IP lookup**: owner, network range, country and abuse contact (RDAP), plus reverse DNS, the origin AS and announced prefix with RPKI status (RIPEstat), and a Tor relay or exit flag (Onionoo).
 - **Open ports & CVEs**: open ports, detected software, tags and known CVEs Shodan has seen on a public IPv4 address (Shodan InternetDB, no key). CVEs are matched from software versions, so treat them as leads to check. CVEs are ranked by FIRST EPSS exploit likelihood (no key), and the status turns High when one scores 50% or more.
 - **Mail blocklists**: whether a public IPv4 address is listed on five public spam blocklists (SpamCop, Barracuda, PSBL, Mailspike and UCEPROTECT Level 1), checked in parallel over DNS-over-HTTPS with no key. Each list shows Listed / Not listed with a link to check or delist. Answers in `127.255.255.x` mean the list refused the public resolver and show as "Not checked", never as listed. Spamhaus refuses public resolvers, so it is a link only.
 - **CVE lookup**: paste a CVE ID (e.g. `CVE-2021-44228`) for its description, CVSS score, weakness (CWE), affected products and top references from CIRCL Vulnerability-Lookup (no key), plus CISA known-exploited (KEV) status from the record's CISA Vulnrichment data and FIRST EPSS exploit likelihood. Rejected, reserved and unknown IDs get a clear message and an NVD link. Each CVE in Open ports & CVEs links straight here.
@@ -38,6 +38,8 @@ It is a static site: plain HTML, CSS and JavaScript ES modules. There is no buil
   | [Google Public DNS](https://developers.google.com/speed/public-dns/docs/doh/json) (`dns.google`), with [Cloudflare DNS](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/) as a fallback | DNS records, reverse DNS, SPF, DMARC, MTA-STS, TLS-RPT, BIMI, DKIM and mail blocklist (DNSBL) checks | The domain, or the reversed IP (for blocklists, e.g. `8.8.8.8.bl.spamcop.net`; the resolver passes it on to each list's DNS servers) |
   | [SSLMate Cert Spotter](https://sslmate.com/certspotter/api/) (`api.certspotter.com`) | Certificate Transparency | The registered domain |
   | [Have I Been Pwned Pwned Passwords](https://haveibeenpwned.com/API/v3#PwnedPasswords) (`api.pwnedpasswords.com`) | Password breach check | The first 5 hex characters of the password's SHA-1 hash, never the password |
+  | [RIPEstat Data API](https://stat.ripe.net/docs/data-api/ripestat-data-api) (`stat.ripe.net`), free | IP lookup: the announced prefix, origin AS and RPKI status | The public IP address (never private or reserved addresses), then its AS number and prefix |
+  | [Tor Project Onionoo](https://metrics.torproject.org/onionoo.html) (`onionoo.torproject.org`) | IP lookup: whether the IP is a current Tor relay or exit | The public IP address (never private or reserved addresses) |
   | [Shodan InternetDB](https://internetdb.shodan.io) (`internetdb.shodan.io`), free for non-commercial use | Open ports, detected software, tags and known CVEs for public IPv4 addresses | The IPv4 address (never private, reserved or IPv6 addresses) |
   | [FIRST EPSS](https://www.first.org/epss/) (`api.first.org`), free | Exploit likelihood scores for the CVEs InternetDB lists, and for CVE lookup | CVE IDs only, never the IP address |
   | [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu) (`vulnerability.circl.lu`), free | CVE lookup: the CVE record, CVSS, CWE, affected products, references and CISA KEV status | The CVE ID only |
@@ -73,6 +75,7 @@ js/frame-buster.js  breaks out of a parent frame (meta CSP cannot set frame-ance
 js/detect.js        smart input detection and normalisation
 js/registry.js      the list of tool modules
 js/net.js           fetch with timeout and caching, DNS-over-HTTPS, RDAP helpers
+js/routing.js       RIPEstat routing and RPKI, Onionoo Tor relay matching
 js/ui.js            safe DOM builder, cards, tables, pills, callouts
 js/icons.js         Lucide outline icons (ISC)
 js/md5.js           MD5 for Hash & encode (WebCrypto has no MD5)
