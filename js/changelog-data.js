@@ -5,7 +5,7 @@
 // Test-only or docs-only merges are not builds (for example PRs #40 and #43).
 // Dates are Melbourne calendar dates of the merge (or the original v0.1 commit).
 
-export const BUILD = 17;
+export const BUILD = 18;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -25,7 +25,7 @@ export const FEATURES = [
     title: 'IP addresses',
     modules: ['ip-lookup', 'open-ports', 'blocklists'],
     items: [
-      'IP lookup: organisation, network range, country, abuse contact and reverse DNS (RDAP and DNS-over-HTTPS).',
+      'IP lookup: organisation, network range, country, abuse contact and reverse DNS (RDAP and DNS-over-HTTPS), plus who announces the IP today with its RPKI status (RIPEstat) and a Tor relay or exit flag (Onionoo).',
       'Open ports & CVEs: ports, software, tags and known CVEs from Shodan InternetDB, ranked by FIRST EPSS exploit likelihood.',
       'Mail blocklists: SpamCop, Barracuda, PSBL, Mailspike and UCEPROTECT Level 1, checked over DNS-over-HTTPS. Spamhaus is a link only, because it does not answer public resolvers.',
     ],
@@ -64,6 +64,12 @@ export const FEATURES = [
 
 // Newest first. `pr` is a pull request number, or an array of numbers.
 export const CHANGELOG = [
+  {
+    build: 18,
+    date: '2026-12-11',
+    pr: 68,
+    summary: 'IP lookup now shows who announces the IP on the internet today (origin AS and prefix) with its RPKI status from RIPEstat, and flags Tor relays and exits from the Tor Project\'s Onionoo list. A Tor exit or an RPKI-invalid route raises the status to Caution. No API key.',
+  },
   {
     build: 17,
     date: '2026-12-04',

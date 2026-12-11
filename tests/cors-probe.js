@@ -14,6 +14,9 @@ const ENDPOINTS = [
   ['DoH Cloudflare TXT', 'https://cloudflare-dns.com/dns-query?name=google.com&type=TXT&ct=application/dns-json', { accept: 'application/dns-json' }],
   ['Cert Spotter example.com', 'https://api.certspotter.com/v1/issuances?domain=example.com&include_subdomains=true&expand=dns_names&expand=issuer', {}],
   ['OSV.dev advisory GHSA-29mw-wpgm-hmr9', 'https://api.osv.dev/v1/vulns/GHSA-29mw-wpgm-hmr9', {}],
+  ['RIPEstat prefix-overview 8.8.8.8', 'https://stat.ripe.net/data/prefix-overview/data.json?resource=8.8.8.8&sourceapp=cyber-toolkit', {}],
+  ['RIPEstat rpki-validation AS15169 8.8.8.0/24', 'https://stat.ripe.net/data/rpki-validation/data.json?resource=AS15169&prefix=8.8.8.0%2F24&sourceapp=cyber-toolkit', {}],
+  ['Onionoo details 185.220.101.1', 'https://onionoo.torproject.org/details?search=185.220.101.1&fields=nickname,or_addresses,exit_addresses,flags,last_seen,running', {}],
   ['crt.sh JSON example.com', 'https://crt.sh/?q=example.com&output=json&exclude=expired&deduplicate=Y', {}],
 ];
 (async () => {
