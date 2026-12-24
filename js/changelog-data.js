@@ -5,7 +5,7 @@
 // Test-only or docs-only merges are not builds (for example PRs #40 and #43).
 // Dates are Melbourne calendar dates of the merge (or the original v0.1 commit).
 
-export const BUILD = 18;
+export const BUILD = 19;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -23,9 +23,10 @@ export function changelogLabel(build = BUILD) {
 export const FEATURES = [
   {
     title: 'IP addresses',
-    modules: ['ip-lookup', 'open-ports', 'blocklists'],
+    modules: ['ip-lookup', 'bulk-ip', 'open-ports', 'blocklists'],
     items: [
       'IP lookup: organisation, network range, country, abuse contact and reverse DNS (RDAP and DNS-over-HTTPS), plus who announces the IP today with its RPKI status (RIPEstat) and a Tor relay or exit flag (Onionoo).',
+      'Bulk IP lookup: paste a messy list, cleaned with Extract indicators, then country, ASN, reverse DNS and private / reserved / bogon flags for each unique address. No API key. Capped at 100 IPs.',
       'Open ports & CVEs: ports, software, tags and known CVEs from Shodan InternetDB, ranked by FIRST EPSS exploit likelihood.',
       'Mail blocklists: SpamCop, Barracuda, PSBL, Mailspike and UCEPROTECT Level 1, checked over DNS-over-HTTPS. Spamhaus is a link only, because it does not answer public resolvers.',
     ],
@@ -64,6 +65,12 @@ export const FEATURES = [
 
 // Newest first. `pr` is a pull request number, or an array of numbers.
 export const CHANGELOG = [
+  {
+    build: 19,
+    date: '2026-12-24',
+    pr: 73,
+    summary: 'Added Bulk IP lookup: paste a messy list of addresses, cleaned with Extract indicators, and look up country, ASN, reverse DNS and private / reserved / bogon flags for each unique IP. No API key. Lists are capped at 100.',
+  },
   {
     build: 18,
     date: '2026-12-11',

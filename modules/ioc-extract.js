@@ -1,8 +1,8 @@
 // Extract indicators: pull IPs, domains, URLs, email addresses and file hashes out of pasted text, with defang / refang.
 // Everything runs in the browser. Pasted text is only ever rendered with textContent.
 import { el, iconEl, copyButton, callout, listTable, mono, pill, announce } from '../js/ui.js';
-import { ipScope } from '../js/detect.js';
-import { extractIocs, formatIocs, defangIndicator, IOC_TYPES, MAX_INPUT } from '../js/ioc.js';
+import { ipScope, isIPv4, isIPv6 } from '../js/detect.js';
+import { extractIocs, formatIocs, defangIndicator, refang, IOC_TYPES, MAX_INPUT } from '../js/ioc.js';
 
 const MAX_ROWS = 500; // per group on screen; copying always includes everything
 
@@ -56,6 +56,53 @@ function groupCard(t, items, go) {
   card.dataset.group = t.id;
   card.querySelector('table').classList.add('ind-table', 'ioc-table');
   return card;
+}
+
+export const IP_CAP = 100;
+
+const IPV4_LIKE = /(?<![\w.-])(?:\d{1,3}\.){3}\d{1,3}(?![\w-]|\.\d)/g;
+const IPV6_LIKE = /(?<![\w:.])(?:[0-9a-f]{0,4}:){2,7}(?:[0-9a-f]{1,4}|(?:\d{1,3}\.){3}\d{1,3})?(?![\w:]|\.\d)/gi;
+
+/** IPv4- or IPv6-shaped tokens that Extract indicators skipped because they are not valid addresses. */
+export function findInvalidIps(input, valid = new Set()) {
+  const text = refang(String(input || ''));
+  const out = [];
+  const seen = new Set();
+  const add = (tok) => {
+    if (!tok || seen.has(tok) || valid.has(tok)) return;
+    seen.add(tok);
+    out.push(tok);
+  };
+  for (const m of text.matchAll(IPV4_LIKE)) if (!isIPv4(m[0])) add(m[0]);
+  for (const m of text.matchAll(IPV6_LIKE)) {
+    const s = m[0];
+    const groups = s.split(':').filter(Boolean).length;
+    if (groups < 3 || !(s.includes('::') || groups >= 7)) continue;
+    if (!isIPv6(s)) add(s);
+  }
+  return out;
+}
+
+/**
+ * Pull unique IPv4/IPv6 addresses out of messy text using Extract indicators.
+ * Caps the lookup list at `cap` unique IPs (default 100).
+ */
+export function extractIps(input, cap = IP_CAP) {
+  const extracted = extractIocs(input || '');
+  const ipItems = extracted.items.filter((i) => i.type === 'ip');
+  const duplicatesRemoved = ipItems.reduce((n, i) => n + Math.max(0, (i.count || 1) - 1), 0);
+  const ipv4 = ipItems.filter((i) => i.version === 4).length;
+  const ipv6 = ipItems.filter((i) => i.version === 6).length;
+  const other = extracted.items.filter((i) => i.type !== 'ip').map((i) => ({ type: i.type, value: i.value }));
+  const invalid = findInvalidIps(input || '', new Set(ipItems.map((i) => i.value)));
+  const truncated = ipItems.length > cap;
+  const ips = ipItems.slice(0, cap).map((i) => ({
+    value: i.value, version: i.version, written: i.written, defanged: i.defanged, count: i.count,
+  }));
+  return {
+    ips, unique: ipItems.length, ipv4, ipv6, duplicatesRemoved, other, invalid,
+    truncated, truncatedCount: truncated ? ipItems.length - cap : 0, cap, extracted,
+  };
 }
 
 export function renderIocs(res, go) {
