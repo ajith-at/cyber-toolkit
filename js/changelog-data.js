@@ -68,6 +68,7 @@ export const CHANGELOG = [
   {
     build: 19,
     date: '2026-12-24',
+    pr: 73,
     summary: 'Added Bulk IP lookup: paste a messy list of addresses, cleaned with Extract indicators, and look up country, ASN, reverse DNS and private / reserved / bogon flags for each unique IP. No API key. Lists are capped at 100.',
   },
   {
