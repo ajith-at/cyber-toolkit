@@ -98,7 +98,7 @@ const shotDir = '/workspace/sim/cyber-toolkit-screens';
   if (view.back?.text !== 'Back to tools' || (view.back.href !== '#' && view.back.href !== BASE && !view.back.href.endsWith('/#'))) {
     fail(`desktop back link ${JSON.stringify(view.back)}`);
   }
-  const needed = ['IP lookup', 'Mail blocklists', 'Domain lookup', 'DNS & email security', 'Certificates', 'Reputation', 'CVE lookup', 'Hash & encode', 'Extract indicators'];
+  const needed = ['IP lookup', 'Bulk IP lookup', 'Mail blocklists', 'Domain lookup', 'DNS & email security', 'Certificates', 'Reputation', 'CVE lookup', 'Hash & encode', 'Extract indicators'];
   for (const t of needed) if (!view.items.some((i) => i.includes(t))) fail(`desktop feature list missing "${t}"`);
   if (view.groups.length < 4) fail(`desktop feature groups: ${view.groups.join(', ')}`);
   if (view.builds.length !== BUILD) fail(`desktop changelog has ${view.builds.length} entries, expected ${BUILD}`);

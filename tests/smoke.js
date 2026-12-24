@@ -141,6 +141,15 @@ const BAD = ['hello world', '256.1.1.1', 'abc123', 'javascript:alert(1)', '<img 
   }
   console.log('ok: bad input handled for', BAD.length, 'cases');
 
+  // Bulk IP lookup (standalone): the panel is present.
+  {
+    await d.page.goto(`${BASE}#tool=bulk-ip`);
+    await d.page.waitForSelector('#bulk-ip-input');
+    if (!(await d.page.$('#bulk-ip-go'))) fail('bulk-ip look up button missing');
+    console.log('ok: bulk IP lookup panel');
+    await d.page.goto(BASE);
+  }
+
   // Extract indicators (standalone): the example yields every indicator group.
   {
     await d.page.goto(`${BASE}#tool=ioc-extract`);

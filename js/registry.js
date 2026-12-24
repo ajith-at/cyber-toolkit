@@ -17,6 +17,7 @@
 //   panel(body, { go })  build the tool UI once into body; go(value, toolId) opens a lookup in another tool
 
 import ipLookup from '../modules/ip-lookup.js';
+import bulkIp from '../modules/bulk-ip.js';
 import openPorts from '../modules/open-ports.js';
 import blocklists from '../modules/blocklists.js';
 import cveLookup from '../modules/cve-lookup.js';
@@ -32,6 +33,7 @@ import packageVulns from '../modules/package-vulns.js';
 
 export const MODULES = [
   ipLookup,
+  bulkIp,
   openPorts,
   blocklists,
   cveLookup,

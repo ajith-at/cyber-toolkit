@@ -42,6 +42,7 @@ export const ICONS = {
   "scroll-text": "<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>",
   "package-search": "<path d=\"M12 22V12\"/><path d=\"M20.27 18.27 22 20\"/><path d=\"M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/><circle cx=\"18.5\" cy=\"16.5\" r=\"2.5\"/>",
   "podcast": "<path d=\"M12 17v4\"/><path d=\"M18 11a6 6 0 00-3-5.197\"/><path d=\"M2 11a10 10 0 015-8.662\"/><path d=\"M22 11a10 10 0 00-5-8.662\"/><path d=\"M6 11a6 6 0 013-5.197\"/><path d=\"M9 21h6\"/><rect x=\"10\" y=\"9\" width=\"4\" height=\"8\" rx=\"2\"/>",
+  "list": "<path d=\"M3 12h.01\"/><path d=\"M3 18h.01\"/><path d=\"M3 6h.01\"/><path d=\"M8 12h13\"/><path d=\"M8 18h13\"/><path d=\"M8 6h13\"/>",
 };
 
 export function icon(name, size = 18, cls = "") {
