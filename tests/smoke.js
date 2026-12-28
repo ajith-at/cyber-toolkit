@@ -150,6 +150,16 @@ const BAD = ['hello world', '256.1.1.1', 'abc123', 'javascript:alert(1)', '<img 
     await d.page.goto(BASE);
   }
 
+  // KEV feed (standalone): the live catalogue loads.
+  {
+    await d.page.goto(BASE + '#tool=kev-feed');
+    await d.page.waitForSelector('#kev-list .kev-entry, #kev-retry', { timeout: 30000 });
+    const n = await d.page.$$eval('#kev-list .kev-entry', (els) => els.length);
+    if (n !== 20) fail('KEV feed should show 20 entries, got ' + n);
+    console.log('ok: KEV feed', n);
+    await d.page.goto(BASE);
+  }
+
   // Extract indicators (standalone): the example yields every indicator group.
   {
     await d.page.goto(`${BASE}#tool=ioc-extract`);

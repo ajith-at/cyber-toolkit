@@ -390,3 +390,38 @@ label.card-title { display: block; }
   .pv-table td { border: 0; padding: 0; }
   .pv-table td:first-child { grid-column: 1 / -1; }
 }
+
+/* KEV feed */
+.kev-filters { display: flex; flex-wrap: wrap; gap: .75rem; }
+.kev-field { display: grid; gap: .375rem; min-width: 0; flex: 1 1 14rem; }
+.kev-field-search { flex: 2 1 18rem; }
+.kev-field select { width: 100%; min-width: 0; }
+.kev-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.kev-check { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+.kev-check input { width: 1.125rem; height: 1.125rem; accent-color: var(--indigo); }
+#kev-reset:disabled { cursor: default; }
+#kev-count { margin-bottom: .5rem; }
+.kev-entry { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.25rem; padding: 1.125rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.kev-entry:last-child { border-bottom: 0; }
+.kev-entry:focus { outline: 2px solid var(--indigo); outline-offset: 4px; border-radius: 4px; }
+.kev-main { min-width: 0; display: grid; gap: .375rem; }
+.kev-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.kev-main .link-row { gap: .5rem 1.25rem; }
+.kev-name { font-size: .9375rem; font-weight: 700; margin: 0; }
+.kev-main p { margin: 0; }
+.kev-dates { margin: 0; display: grid; align-content: start; gap: .625rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.kev-dates dt { color: var(--muted); font-size: .75rem; font-weight: 600; }
+.kev-dates dd { margin: 0; }
+.kev-body { display: grid; gap: .5rem; margin-top: .5rem; font-size: .875rem; }
+.kev-details summary { list-style: none; }
+.kev-details summary::before { content: '+'; display: inline-block; width: 1rem; font-weight: 700; }
+.kev-details[open] summary::before { content: '−'; }
+.kev-more { display: flex; justify-content: center; margin-top: .75rem; }
+.kev-more:has([hidden]) { display: none; }
+.kev-note { flex: 1 1 20rem; }
+@media (max-width: 860px) {
+  .kev-entry { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .kev-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kev-field { flex-basis: 100%; }
+  .kev-main .link-row { gap: 1rem; }
+}
