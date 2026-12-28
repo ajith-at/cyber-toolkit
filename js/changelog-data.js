@@ -69,6 +69,7 @@ export const CHANGELOG = [
   {
     build: 20,
     date: '2026-12-29',
+    pr: 74,
     summary: 'Added KEV feed: the 20 newest additions to CISA\'s Known Exploited Vulnerabilities catalogue, with due dates, ransomware flags and required actions. Search the whole catalogue by vendor, product or CVE ID and open any entry in CVE lookup. No API key.',
   },
   {
