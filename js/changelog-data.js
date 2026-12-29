@@ -5,7 +5,7 @@
 // Test-only or docs-only merges are not builds (for example PRs #40 and #43).
 // Dates are Melbourne calendar dates of the merge (or the original v0.1 commit).
 
-export const BUILD = 19;
+export const BUILD = 20;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -42,10 +42,11 @@ export const FEATURES = [
   },
   {
     title: 'Reputation, vulnerabilities and email',
-    modules: ['reputation', 'cve-lookup', 'package-vulns', 'email-headers', 'breach-check'],
+    modules: ['reputation', 'cve-lookup', 'kev-feed', 'package-vulns', 'email-headers', 'breach-check'],
     items: [
       'Reputation: one-click links to VirusTotal, AbuseIPDB, Shodan, URLScan, Cisco Talos, AlienVault OTX and MalwareBazaar.',
       'CVE lookup: description, CVSS, weakness (CWE), affected products and references, with CISA known-exploited status and FIRST EPSS.',
+      'KEV feed: the newest additions to CISA\'s Known Exploited Vulnerabilities catalogue, with due dates and ransomware flags. Search by vendor, product or CVE ID.',
       'Package vulnerabilities: known advisories for a package version or a package.json, package-lock.json, requirements.txt or go.mod (OSV.dev), with severity and the version that fixes them. Paste a GHSA ID for the full advisory.',
       'Email headers: hop timeline with delays, SPF, DKIM and DMARC results, sender mismatches, and the IPs and domains involved.',
       'Password breach check: Have I Been Pwned (Pwned Passwords). Only a 5-character hash prefix is sent (k-anonymity).',
@@ -65,6 +66,12 @@ export const FEATURES = [
 
 // Newest first. `pr` is a pull request number, or an array of numbers.
 export const CHANGELOG = [
+  {
+    build: 20,
+    date: '2026-12-29',
+    pr: 74,
+    summary: 'Added KEV feed: the 20 newest additions to CISA\'s Known Exploited Vulnerabilities catalogue, with due dates, ransomware flags and required actions. Search the whole catalogue by vendor, product or CVE ID and open any entry in CVE lookup. No API key.',
+  },
   {
     build: 19,
     date: '2026-12-24',
