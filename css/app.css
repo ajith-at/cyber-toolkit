@@ -425,3 +425,28 @@ label.card-title { display: block; }
   .kev-field { flex-basis: 100%; }
   .kev-main .link-row { gap: 1rem; }
 }
+
+/* Software support */
+#eol-form input { width: 100%; box-sizing: border-box; }
+#eol-form p, #mod-software-support .eol-selected p { margin: 0; }
+#mod-software-support { overflow-wrap: anywhere; }
+.eol-out:empty { display: none; }
+.eol-suggestions { display: grid; gap: .375rem; }
+.eol-choices { margin-top: .75rem; }
+.eol-selected { display: grid; gap: .75rem; }
+.eol-title .card-title { margin: 0; }
+.eol-title h3:focus { outline: 2px solid var(--indigo); outline-offset: 4px; border-radius: 4px; }
+.eol-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem; margin: 0; }
+.eol-facts dt, .eol-cycle-dates dt { color: var(--muted); font-size: .75rem; font-weight: 600; }
+.eol-facts dd, .eol-cycle-dates dd { margin: 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.eol-cycle { display: grid; grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 2fr); align-items: center; gap: .5rem 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.eol-cycle:last-child { border-bottom: 0; }
+.eol-cycle-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.eol-pick { border: 0; background: none; padding: 0; min-height: 44px; color: var(--indigo); font: inherit; font-weight: 700; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.eol-pick:hover { text-decoration: underline; }
+#mod-software-support .chip { min-height: 44px; max-width: 100%; }
+@media (max-width: 860px) {
+  .eol-cycle { grid-template-columns: minmax(0, 1fr) auto; }
+  .eol-cycle-dates { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #mod-software-support .ext { min-height: 44px; }
+}
