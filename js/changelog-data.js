@@ -70,6 +70,7 @@ export const CHANGELOG = [
   {
     build: 21,
     date: '2027-01-01',
+    pr: 79,
     summary: 'Added Software support: search for a product and optionally enter a version to see its release cycle, support and end-of-life dates, latest release and other release cycles from endoflife.date. No API key.',
   },
   {
