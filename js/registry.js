@@ -22,6 +22,7 @@ import openPorts from '../modules/open-ports.js';
 import blocklists from '../modules/blocklists.js';
 import cveLookup from '../modules/cve-lookup.js';
 import kevFeed from '../modules/kev-feed.js';
+import softwareSupport from '../modules/software-support.js';
 import domainLookup from '../modules/domain-lookup.js';
 import dnsEmail from '../modules/dns-email.js';
 import certificates from '../modules/certificates.js';
@@ -39,6 +40,7 @@ export const MODULES = [
   blocklists,
   cveLookup,
   kevFeed,
+  softwareSupport,
   packageVulns,
   domainLookup,
   dnsEmail,

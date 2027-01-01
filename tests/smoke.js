@@ -160,6 +160,19 @@ const BAD = ['hello world', '256.1.1.1', 'abc123', 'javascript:alert(1)', '<img 
     await d.page.goto(BASE);
   }
 
+  // Software support (standalone): live endoflife.date data.
+  {
+    await d.page.goto(BASE + '#tool=software-support');
+    await d.page.waitForSelector('#eol-product');
+    await d.page.fill('#eol-product', 'PHP 8.1');
+    await d.page.click('#eol-check');
+    await d.page.waitForSelector('#eol-selected, #eol-retry', { timeout: 30000 });
+    const t = await d.page.textContent('#mod-software-support');
+    if (!(await d.page.$('#eol-selected')) || !t.includes('PHP 8.1')) fail('Software support should show PHP 8.1');
+    console.log('ok: Software support');
+    await d.page.goto(BASE);
+  }
+
   // Extract indicators (standalone): the example yields every indicator group.
   {
     await d.page.goto(`${BASE}#tool=ioc-extract`);

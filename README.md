@@ -25,6 +25,7 @@ Standalone tools work on pasted text, files or a password instead of the smart i
 - **Package vulnerabilities**: check an open-source package version (npm, PyPI, Go, Maven, NuGet, crates.io, RubyGems, Packagist, Pub, Hex) or a pasted or chosen `package.json`, `package-lock.json`, `requirements.txt` or `go.mod` against [OSV.dev](https://osv.dev) (no key). Each affected package lists its advisories with severity, the version that fixes each one and the version to upgrade to; CVE aliases open CVE lookup in the app. Manifests are parsed in the browser and only package names and versions are sent. Paste a GHSA ID (e.g. `GHSA-29mw-wpgm-hmr9`) into the smart input for the full advisory.
 - **Password breach check**: whether a password appears in Have I Been Pwned's Pwned Passwords data. Only the first 5 characters of its SHA-1 hash are sent (k-anonymity), with response padding; the password never leaves the browser and is never stored or put in the URL.
 - **KEV feed**: the 20 newest additions to CISA's Known Exploited Vulnerabilities catalogue, with due dates, ransomware flags and required actions. Search the whole catalogue by vendor, product or CVE ID, filter by vendor or known ransomware use, and open any entry in CVE lookup.
+- **Software support**: search for a product (e.g. PHP, Ubuntu or Windows) and optionally enter a version to see its release cycle, support and end-of-life dates, latest release and other release cycles from [endoflife.date](https://endoflife.date) (no key).
 
 The smart input understands IPv4/IPv6, domains (including Unicode), URLs, emails, MD5/SHA-1/SHA-256 hashes, CVE IDs and GHSA advisory IDs. It also restores "defanged" indicators such as `hxxps://example[.]com`.
 
@@ -32,7 +33,7 @@ It is a static site: plain HTML, CSS and JavaScript ES modules. There is no buil
 
 ## Privacy
 
-- Everything runs in your browser. There is no server of ours in the middle, no analytics and no cookies. The only things saved locally are your light or dark mode choice (`localStorage`) and a one-hour copy of CISA's public KEV catalogue (`sessionStorage`), which ends when you close the tab.
+- Everything runs in your browser. There is no server of ours in the middle, no analytics and no cookies. The only things saved locally are your light or dark mode choice (`localStorage`) and a one-hour copy of CISA's public KEV catalogue and of endoflife.date's public product list and checked products (`sessionStorage`), which ends when you close the tab.
 - Lookups go **directly from your browser** to these public services:
 
   | Service | Used for | What it receives |
@@ -47,6 +48,7 @@ It is a static site: plain HTML, CSS and JavaScript ES modules. There is no buil
   | [FIRST EPSS](https://www.first.org/epss/) (`api.first.org`), free | Exploit likelihood scores for the CVEs InternetDB lists, and for CVE lookup | CVE IDs only, never the IP address |
   | [CIRCL Vulnerability-Lookup](https://vulnerability.circl.lu) (`vulnerability.circl.lu`), free | CVE lookup: the CVE record, CVSS, CWE, affected products, references and CISA KEV status | The CVE ID only |
   | [CISA Known Exploited Vulnerabilities](https://github.com/cisagov/kev-data) (`raw.githubusercontent.com`), free | KEV feed: the public catalogue of known exploited vulnerabilities | A normal file request; no indicator. Searches stay in the browser |
+  | [endoflife.date](https://endoflife.date) (`endoflife.date`), free | Software support: release cycles, support and end-of-life dates | The product name you check; never the version. Product searches stay in the browser |
   | [OSV.dev](https://osv.dev) (`api.osv.dev`), free | Package vulnerabilities: advisories for package versions, and GHSA advisory records | Package names and versions, or an advisory ID; never file contents |
   | [Google Fonts](https://fonts.google.com) | The Plus Jakarta Sans font | A normal font request (no indicator) |
 
@@ -189,6 +191,7 @@ node tests/reputation-links.js    # reputation link formats (offline)
 node tests/changelog.js           # Changelog · Build #N link under Source on GitHub, feature list and changelog view, light, dark, mobile
 node tests/bulk-ip.js             # Bulk IP lookup: extraction, cap, mocked lookups, CSV, light, dark, mobile
 node tests/kev-feed.js            # KEV feed: newest entries, filters, cache, errors, live check, light, dark, mobile
+node tests/software-support.js    # Software support: versions, dates, cache, errors, live check, light, dark, mobile
 ```
 
 The browser tests use the installed Chrome (`PW_CHANNEL=chrome` by default; set `PW_CHANNEL=chromium` to use Playwright's own build). The smoke test covers sample IPs, domains, a URL, an email, a hash, defanged input, a private IP, bad input, the tool filter, dark mode and a mobile viewport. It fails on any console error.

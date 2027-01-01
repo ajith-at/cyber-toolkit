@@ -18,6 +18,8 @@ const ENDPOINTS = [
   ['RIPEstat rpki-validation AS15169 8.8.8.0/24', 'https://stat.ripe.net/data/rpki-validation/data.json?resource=AS15169&prefix=8.8.8.0%2F24&sourceapp=cyber-toolkit', {}],
   ['Onionoo details 185.220.101.1', 'https://onionoo.torproject.org/details?search=185.220.101.1&fields=nickname,or_addresses,exit_addresses,flags,last_seen,running', {}],
   ['CISA KEV catalogue (GitHub mirror)', 'https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json', {}],
+  ['endoflife.date products', 'https://endoflife.date/api/v1/products', {}],
+  ['endoflife.date PHP', 'https://endoflife.date/api/v1/products/php', {}],
   ['crt.sh JSON example.com', 'https://crt.sh/?q=example.com&output=json&exclude=expired&deduplicate=Y', {}],
 ];
 (async () => {
